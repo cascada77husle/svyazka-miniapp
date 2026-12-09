@@ -67,7 +67,7 @@ const LANG_KEY = "luxmax_site_lang_v1"; const LANG_FEATURE_ENABLED = false; // s
 
 const TRANSLATIONS = {
   ru: {
-    hint_opening: "Открываю оплату в чате с ботом…",
+    hint_opening: "Отправляю заявку…",
     badge: "51 ДЕНЬ · ПРОТОКОЛ №1",
     hero_h1_line1: "Видимый апгрейд",
     hero_h1_accent: "лица и силуэта",
@@ -117,8 +117,8 @@ const TRANSLATIONS = {
     faq_2_q: "Сколько времени занимает в день?",
     faq_2_a: "От 5 минут для коротких дней до более полного набора практик, сам выбираешь темп под своё расписание.",
     faq_3_q: "На какой срок доступ?",
-    faq_3_a: "Оплата разовая, доступ остаётся навсегда: платишь один раз.",
-    faq_4_q: "Что я получу после оплаты?",
+    faq_3_a: "Доступ остаётся навсегда.",
+    faq_4_q: "Что я получу?",
     faq_4_a: "Протокол на 51 день открывается прямо в Telegram: ежедневные задания, система упражнений, питание, трекер привычек, контроль изменений, уход и восстановление, аналитика динамики, библиотека материалов и отдельная система после завершения протокола.",
     faq_5_q: "Нужны ли дополнительные продукты?",
     faq_5_a: "Нет, база ничего не требует докупать. Всё, что нужно докупить опционально, отмечено отдельно и никогда не обязательная часть.",
@@ -133,11 +133,11 @@ const TRANSLATIONS = {
     pay_tbank: "Т-Банк",
     pay_sbp: "СБП",
     pay_crypto: "Крипта",
-    buy_button: "Забрать протокол",
-    hint: "Оплата в Telegram · доступ навсегда сразу после оплаты",
+    buy_button: "Оставить заявку",
+    hint: "Мы свяжемся с вами в Telegram",
   },
   en: {
-    hint_opening: "Opening payment in the bot chat…",
+    hint_opening: "Sending your request…",
     badge: "51 DAYS · PROTOCOL #1",
     hero_h1_line1: "A visible upgrade",
     hero_h1_accent: "to your face and physique",
@@ -203,8 +203,8 @@ const TRANSLATIONS = {
     pay_tbank: "T-Bank",
     pay_sbp: "SBP (Russia fast payments)",
     pay_crypto: "Crypto",
-    buy_button: "Get the protocol",
-    hint: "Pay in Telegram · lifetime access right after payment",
+    buy_button: "Leave a request",
+    hint: "We will contact you in Telegram",
   },
 };
 
