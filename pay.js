@@ -1,6 +1,5 @@
-/* ARQON: оплата без остановки в боте.
-   Нажатие на кнопку тарифа: экран загрузки, сервер создаёт платёж Platega,
-   как только ссылка получена, человека сразу переводит на страницу оплаты (во внешнем браузере).
+/* ARQON: заявка вместо оплаты (с 09.12.2026).
+   Нажатие на кнопку тарифа: сервер принимает заявку, человек видит подтверждение.
    Если что-то пошло не так (нет данных Telegram, сервер не ответил), откроется бот с тем же тарифом. */
 (function () {
   var API = "https://luxmax-bot-production-26691cbd.up.railway.app/api/tracker/pay";
@@ -33,6 +32,7 @@
       ".arqp .rg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;" +
       "letter-spacing:.02em;background:linear-gradient(135deg,#fff,#8a8e96);-webkit-background-clip:text;background-clip:text;" +
       "-webkit-text-fill-color:transparent;color:transparent}" +
+      ".arqp .ok{margin-top:22px;min-width:180px;height:46px;border:0;border-radius:999px;background:#f4f5f7;color:#0a0b0e;font-size:15px;font-weight:600;cursor:pointer}" +
       ".arqp h3{margin:0 0 8px;font-size:20px;font-weight:700;letter-spacing:-.01em}" +
       ".arqp p{margin:0;font-size:14px;line-height:1.45;color:var(--muted,rgba(244,245,247,.58))}" +
       ".arqp .br{height:3px;border-radius:3px;margin:22px auto 0;width:180px;overflow:hidden;background:rgba(201,204,209,.16)}" +
@@ -55,13 +55,13 @@
       ov.setAttribute("aria-live", "polite");
       ov.innerHTML =
         '<div class="bx"><div class="rg"><i></i><u></u><b>A</b></div>' +
-        '<h3 id="arqpT">Обрабатываем платёж</h3>' +
-        '<p id="arqpS">Готовим защищённую страницу оплаты. Это займёт пару секунд.</p>' +
+        '<h3 id="arqpT">Отправляем заявку</h3>' +
+        '<p id="arqpS">Это займёт пару секунд.</p>' +
         '<div class="br"><span></span></div></div>';
       document.body.appendChild(ov);
     }
-    document.getElementById("arqpT").textContent = "Обрабатываем платёж";
-    document.getElementById("arqpS").textContent = "Готовим защищённую страницу оплаты. Это займёт пару секунд.";
+    document.getElementById("arqpT").textContent = "Отправляем заявку";
+    document.getElementById("arqpS").textContent = "Это займёт пару секунд.";
     ov.style.display = "flex";
     void ov.offsetWidth;
     ov.classList.add("on");
@@ -80,15 +80,25 @@
     else { location.href = u; }
   }
 
-  function go(url) {
+  function sent() {
     var t = document.getElementById("arqpT"), s = document.getElementById("arqpS");
-    if (t) t.textContent = "Переходим к оплате";
-    if (s) s.textContent = "Открываем страницу оплаты в браузере.";
-    try {
-      if (tg && tg.openLink) { tg.openLink(url); }
-      else { location.href = url; }
-    } catch (e) { location.href = url; }
-    setTimeout(hide, 1800);
+    t.textContent = "Вы оставили заявку";
+    s.textContent = "Мы с вами свяжемся.";
+    ov.querySelector(".br").style.display = "none";
+    ov.querySelector(".rg i").style.display = "none";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "ok";
+    b.textContent = "Хорошо";
+    b.onclick = function () {
+      busy = false;
+      if (tg && tg.initData && tg.close) { tg.close(); return; }
+      b.remove();
+      ov.querySelector(".br").style.display = "";
+      ov.querySelector(".rg i").style.display = "";
+      hide();
+    };
+    ov.querySelector(".bx").appendChild(b);
   }
 
   window.arqPay = function (tariff) {
@@ -113,10 +123,9 @@
       signal: ctl ? ctl.signal : undefined
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (done) return;
-      if (d && d.ok && typeof d.url === "string" && /^https:\/\//.test(d.url)) {
+      if (d && d.ok && d.applied) {
         done = true; clearTimeout(timer);
-        go(d.url);
-        setTimeout(function () { busy = false; }, 2500);
+        sent();
       } else { clearTimeout(timer); fail(); }
     }).catch(function () { clearTimeout(timer); fail(); });
   };
