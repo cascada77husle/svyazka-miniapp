@@ -57,10 +57,10 @@
 <!--TABLE--><div class="card" style="padding:6px 12px"><table><tr><th></th><th>Подписка</th><th class="hl">Навсегда</th></tr><tr><td>Цена</td><td>500 ₽ в месяц</td><td class="hl">900 ₽ разово</td></tr><tr><td>Доступ</td><td>30 дней</td><td class="y hl">навсегда</td></tr><tr><td>Все разделы</td><td class="y">есть</td><td class="y hl">есть</td></tr></table></div><!--/TABLE-->
 <!--CTA--><a class="btn s" href="start.html" style="margin-top:12px">Подписка 500 ₽ в месяц</a><!--/CTA-->
 <h2>Вопросы</h2>
-<!--FAQ--><details class="card fq"><summary>Что после оплаты?<svg class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>Кнопка доступа придёт в чат с ботом.</p></details><!--/FAQ-->
+<!--FAQ--><details class="card fq"><summary>Что после заявки?<svg class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>Мы с вами свяжемся.</p></details><!--/FAQ-->
 <div style="height:8px"></div>
 </div></div>
-<div class="bar"><div class="in"><!--PP--><div class="pp"><b>900 ₽</b><span>разовый платёж</span></div><!--/PP--><a class="btn" href="#" onclick="buy();return false"><!--BTN-->Забрать навсегда<!--/BTN--></a></div><div class="hint">Оплата в Telegram</div></div>
+<div class="bar"><div class="in"><!--PP--><div class="pp"><b>900 ₽</b><span>разовый платёж</span></div><!--/PP--><a class="btn" href="#" onclick="buy();return false"><!--BTN-->Оставить заявку<!--/BTN--></a></div><div class="hint">Мы свяжемся с вами в Telegram</div></div>
 <script src="shots.js"></script>
 <script>
 var tg=(window.Telegram&&Telegram.WebApp)||{close:function(){history.back()},ready:function(){},expand:function(){}};
@@ -71,6 +71,6 @@ var BOT="ARQONx_bot",TARIFF="<!--TARIFF-->pro<!--/TARIFF-->";
 function buy(){if(window.arqPay){arqPay(TARIFF);return}var u="https://t.me/"+BOT+"?start=buy_"+TARIFF;
 if(tg.openTelegramLink){tg.openTelegramLink(u);tg.close()}else{location.href=u}}
 </script>
-<script src="pay.js?v=1"></script>
+<script src="pay.js?v=2"></script>
 </body>
 </html>
